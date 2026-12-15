@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#fff5fa">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Arjun Reddy | Neurologist</title>
+<style>
+  :root {
+    --ink: #fff5fa; --accent: #ec2f9b; --accent-d: #b0126f; --amber: #e6a100;
+    --text: #2b0a24; --muted: #6b4560; --panel: rgba(255, 255, 255, 0.76); --line: rgba(236, 47, 155, 0.4);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--ink); color: var(--text); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  .shade { position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(ellipse at 30% 40%, rgba(255,245,250,0.7), rgba(255,245,250,0.2) 70%); }
+  main, footer { position: relative; z-index: 2; }
+  a { color: inherit; }
+
+  header { position: fixed; top: 0; left: 0; right: 0; z-index: 3; display: flex; justify-content: space-between;
+    align-items: center; padding: 14px clamp(18px, 5vw, 56px); background: linear-gradient(rgba(255,245,250,0.95), rgba(255,245,250,0)); }
+  .brand { font: 600 19px/1 "Iowan Old Style", Georgia, serif; text-decoration: none; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: 14.5px; }
+  nav a:hover, nav a:focus-visible { color: var(--accent-d); outline: none; }
+
+  section { padding: 80px clamp(18px, 5vw, 56px); max-width: 1120px; margin: 0 auto; }
+
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 40px; align-items: center; padding-top: 110px; }
+  .portrait { position: relative; width: min(100%, 380px); justify-self: center; }
+  .portrait svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 40px rgba(236, 47, 155, 0.35)); animation: float 7s ease-in-out infinite; }
+  .ring { transform-origin: 200px 220px; animation: spin 60s linear infinite; }
+  .badge { position: absolute; left: -6%; bottom: 10%; padding: 10px 16px; border-radius: 14px; background: var(--panel);
+    border: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 13px; color: var(--muted); }
+  .badge strong { display: block; color: var(--text); font-size: 15px; }
+  @keyframes float { 50% { transform: translateY(-10px); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .portrait svg, .ring { animation: none; } }
+  @media (max-width: 800px) { .hero { grid-template-columns: 1fr; } .portrait { width: min(70%, 300px); justify-self: start; } }
+  h1 { font: 600 clamp(38px, 7vw, 76px)/1.06 "Iowan Old Style", Georgia, serif; margin: 0 0 20px; max-width: 14ch; letter-spacing: -0.5px; }
+  h2 { font: 600 clamp(28px, 4vw, 40px)/1.15 "Iowan Old Style", Georgia, serif; margin: 0 0 14px; }
+  .lead { font-size: clamp(17px, 2vw, 21px); color: var(--muted); max-width: 52ch; margin: 0 0 32px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 13px 24px; border-radius: 999px; font-weight: 600; text-decoration: none; color: #fff;
+    background: linear-gradient(120deg, #c4167f, #9d0f66); transition: transform .2s, box-shadow .2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(236,47,155,.4); }
+  .btn.ghost { background: transparent; border: 1px solid var(--accent-d); color: var(--accent-d); }
+  .btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+  .hint { margin-top: 38px; font-size: 13px; color: var(--muted); }
+
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+    padding: clamp(22px, 4vw, 40px); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .sub { color: var(--muted); max-width: 60ch; margin: 0 0 26px; }
+
+  /* call-to-action options */
+  .cta { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .cta a { display: block; text-decoration: none; padding: 24px; border-radius: 16px; background: var(--panel);
+    border: 1px solid var(--c); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: transform .2s, background .2s; }
+  .cta a:hover, .cta a:focus-visible { transform: translateY(-4px); background: rgba(255, 255, 255, 0.96); outline: none; }
+  .cta strong { display: block; font-size: 19px; color: var(--text); margin-bottom: 4px; }
+  .cta span { color: var(--muted); font-size: 14.5px; }
+
+  /* who we are */
+  .who { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: start; }
+  .who p { color: var(--muted); margin: 0 0 14px; }
+  .facts { list-style: none; margin: 0; padding: 0; }
+  .facts li { padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+  .facts strong { color: var(--text); display: block; }
+
+  /* why choose us */
+  .why { display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; align-items: start; }
+  .why ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+  .why li { padding-left: 16px; border-left: 3px solid var(--c); }
+  .why h3 { margin: 0 0 2px; font-size: 18px; }
+  .why li p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* testimonials */
+  .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
+  blockquote { margin: 0; padding: 26px; border-radius: 16px; background: var(--panel); border-top: 3px solid var(--c);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  blockquote p { margin: 0 0 16px; font: 17px/1.6 "Iowan Old Style", Georgia, serif; }
+  blockquote cite { font-style: normal; font-size: 14px; color: var(--muted); }
+  .note { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+
+
+  .sec-head { margin-bottom: 26px; }
+  .sec-head .sub { margin: 0; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 30px; color: var(--muted); font-size: 14px; }
+  .stats strong { display: block; color: var(--text); font-size: 17px; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
+  .card { padding: 26px; border-radius: 16px; background: var(--panel); border-top: 3px solid var(--c, var(--violet));
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .card h3 { margin: 0 0 6px; font: 600 21px/1.25 "Iowan Old Style", Georgia, serif; }
+  .card > p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+  .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14.5px; color: var(--muted); }
+  .ticks li { padding-left: 22px; position: relative; }
+  .ticks li::before { content: "\2713"; position: absolute; left: 0; color: var(--accent-d); font-weight: 700; }
+  .edu { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 22px; }
+  .edu div { padding-left: 14px; border-left: 3px solid var(--c); font-size: 14.5px; color: var(--muted); }
+  .edu strong { display: block; color: var(--text); }
+  .alert { margin-top: 24px; padding: 16px 20px; border-radius: 12px; border: 1px solid var(--amber); background: rgba(255, 182, 39, 0.1); font-size: 15px; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: s; }
+  .steps li { counter-increment: s; position: relative; padding: 0 0 22px 56px; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 38px; height: 38px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 700; background: linear-gradient(120deg, #c4167f, #9d0f66); }
+  .steps li::after { content: ""; position: absolute; left: 18px; top: 40px; bottom: 2px; width: 2px; background: var(--line); }
+  .steps li:last-child::after { display: none; }
+  .steps h3 { margin: 4px 0 2px; font-size: 18px; }
+  .steps p { margin: 0; color: var(--muted); font-size: 15px; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+  summary { cursor: pointer; font-weight: 600; font-size: 17px; }
+  summary:focus-visible { outline: 2px solid var(--accent-d); outline-offset: 4px; }
+  details p { margin: 10px 0 0; color: var(--muted); max-width: 70ch; }
+  .loc h3 { margin: 0 0 4px; font-size: 19px; } .loc p { margin: 4px 0; color: var(--muted); font-size: 14.5px; }
+  .loc a { color: var(--accent-d); font-weight: 600; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  form .full { grid-column: 1 / -1; }
+  form label { font-size: 13.5px; color: var(--muted); display: grid; gap: 5px; }
+  input, select, textarea { font: inherit; color: var(--text); background: rgba(255, 255, 255, 0.9); border: 1px solid var(--line);
+    border-radius: 10px; padding: 11px 12px; width: 100%; color-scheme: light; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent-d); outline-offset: 1px; }
+  button.btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+
+  /* footer */
+  footer { margin-top: 40px; background: rgba(255, 255, 255, 0.82); border-top: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .foot { max-width: 1120px; margin: 0 auto; padding: 48px clamp(18px, 5vw, 56px) 20px;
+    display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 36px; }
+  footer h4 { margin: 0 0 10px; font-size: 16px; }
+  footer p, footer li, footer a { color: var(--muted); font-size: 14.5px; text-decoration: none; margin: 0; }
+  footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  footer a:hover, footer a:focus-visible { color: var(--accent-d); outline: none; }
+  .legal { max-width: 1120px; margin: 0 auto; padding: 16px clamp(18px, 5vw, 56px) 28px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+
+  @media (max-width: 800px) {
+    .who, .why, .foot, .split, form { grid-template-columns: 1fr; }
+    nav a:nth-child(-n+4) { display: none; }
+  }
+  .panel, .card, blockquote, .cta a, .badge { box-shadow: 0 8px 28px rgba(176, 18, 111, 0.14); }
+  .btn.ghost:hover { background: rgba(236, 47, 155, 0.1); }
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="shade"></div>
+
+<header>
+  <a class="brand" href="#top">Dr. Arjun Reddy</a>
+  <nav>
+    <a href="#who">Who we are</a>
+    <a href="#care">Our care</a>
+    <a href="#why">Why choose us</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#appointment">Book a visit</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div>
+    <h1>Care for the brain and nervous system</h1>
+    <p class="lead">Clear diagnosis and personal treatment plans for headaches, epilepsy, stroke recovery, movement disorders and memory concerns.</p>
+    <div class="btns">
+      <a class="btn" href="#book">Book an appointment</a>
+      <a class="btn ghost" href="#who">Meet the doctor</a>
+    </div>
+    <div class="stats">
+      <div><strong>Reg. No. 00000</strong>Registered specialist</div>
+      <div><strong>15+ years</strong>In practice</div>
+      <div><strong>Confidential</strong>Private consultations</div>
+    </div>
+    <p class="hint">Move your cursor or tap the background to fire a neuron.</p>
+    </div>
+    <div class="portrait">
+      <!-- Dummy doctor illustration. Replace this whole <svg> with: <img src="doctor.jpg" alt="Dr. Arjun Reddy"> -->
+      <svg viewBox="0 0 400 440" role="img" aria-label="Illustration of a smiling doctor with a stethoscope">
+        <defs>
+          <linearGradient id="bgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ec2f9b"/><stop offset="1" stop-color="#c026d3"/></linearGradient>
+          <clipPath id="clip"><circle cx="200" cy="220" r="180"/></clipPath>
+        </defs>
+        <circle class="ring" cx="200" cy="220" r="196" fill="none" stroke="#b0126f" stroke-width="2" stroke-dasharray="6 14" stroke-linecap="round"/>
+        <circle cx="200" cy="220" r="180" fill="url(#bgg)"/>
+        <g clip-path="url(#clip)">
+          <path d="M30 440 C30 350 110 322 200 322 C290 322 370 350 370 440 Z" fill="#ffffff"/>
+          <path d="M162 324 L200 392 L238 324 Z" fill="#b0126f"/>
+          <path d="M150 326 L196 416 L160 440 L108 440 Z M250 326 L204 416 L240 440 L292 440 Z" fill="#fbd6ea"/>
+          <path d="M165 330 C160 400 190 425 214 410 C236 396 238 360 236 330" fill="none" stroke="#1b0c3a" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="214" cy="412" r="11" fill="#f472b6"/>
+          <rect x="262" y="372" width="48" height="16" rx="4" fill="#ec2f9b"/>
+          <rect x="179" y="282" width="42" height="52" rx="14" fill="#c48a67"/>
+          <ellipse cx="136" cy="222" rx="9" ry="16" fill="#cf9572"/>
+          <ellipse cx="264" cy="222" rx="9" ry="16" fill="#cf9572"/>
+          <ellipse cx="200" cy="218" rx="64" ry="78" fill="#d9a07c"/>
+          <path d="M136 212 C128 134 168 114 200 114 C236 114 274 134 264 212 C254 172 232 160 200 160 C168 160 146 172 136 212 Z" fill="#1b0c3a"/>
+          <path d="M162 197 Q177 190 192 197 M208 197 Q223 190 238 197" fill="none" stroke="#1b0c3a" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="177" cy="222" r="5" fill="#1b0c3a"/><circle cx="223" cy="222" r="5" fill="#1b0c3a"/>
+          <rect x="156" y="205" width="42" height="34" rx="12" fill="none" stroke="#b0126f" stroke-width="3.5"/>
+          <rect x="202" y="205" width="42" height="34" rx="12" fill="none" stroke="#b0126f" stroke-width="3.5"/>
+          <path d="M198 220 L202 220" stroke="#b0126f" stroke-width="3.5"/>
+          <path d="M200 232 L195 254 Q200 258 207 254" fill="none" stroke="#b9805e" stroke-width="3" stroke-linecap="round"/>
+          <path d="M178 272 Q200 292 222 272" fill="none" stroke="#7a3b2e" stroke-width="4.5" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div class="badge"><strong>Dr. Arjun Reddy</strong>MD, DM Neurology</div>
+    </div>
+  </section>
+
+  <!-- Call-to-action options -->
+  <section id="book">
+    <h2>How would you like to see us?</h2>
+    <p class="sub">Choose the option that suits you. We reply within one working day.</p>
+    <div class="cta">
+      <a href="mailto:clinic@example.com?subject=Clinic%20appointment" style="--c:#c026d3">
+        <strong>Visit the clinic</strong><span>Book an in-person consultation and examination.</span>
+      </a>
+      <a href="mailto:clinic@example.com?subject=Online%20consultation" style="--c:#b0126f">
+        <strong>Online consultation</strong><span>Speak to the doctor by video from home.</span>
+      </a>
+      <a href="tel:+919876543210" style="--c:#f472b6">
+        <strong>Call us now</strong><span>Talk to our team to find the right time.</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Who we are -->
+  <section id="who">
+    <div class="panel who">
+      <div>
+        <h2>Who we are</h2>
+        <p>We are a neurology clinic focused on listening first. Every patient gets time for a full history and a careful examination before any test or medicine is suggested.</p>
+        <p>Dr. Arjun Reddy leads the clinic and has treated thousands of patients with migraine, epilepsy, stroke and movement disorders. He believes the best care starts with a patient who feels heard.</p>
+      </div>
+      <ul class="facts">
+        <li><strong>MD, DM Neurology</strong>Government Medical College, 2008</li>
+        <li><strong>15 years of experience</strong>Update with your own figure</li>
+        <li><strong>Advanced training</strong>Epilepsy and stroke fellowship (sample)</li>
+        <li><strong>Languages</strong>English, Telugu, Hindi</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <!-- Flagship focus -->
+  <section id="care">
+    <div class="sec-head"><h2>Flagship areas of care</h2>
+      <p class="sub">Three areas where we see the most patients, with a plan built around your daily life.</p></div>
+    <div class="three">
+      <div class="card" style="--c:#c026d3"><h3>Epilepsy and seizures</h3>
+        <p>Careful diagnosis and steady control of seizures.</p>
+        <ul class="ticks"><li>Routine and sleep EEG</li><li>Right medicine at the lowest effective dose</li><li>Advice on driving, work and pregnancy</li><li>Referral for surgery when seizures persist</li></ul></div>
+      <div class="card" style="--c:#ec2f9b"><h3>Migraine and headache</h3>
+        <p>Find the pattern, then reduce how often it strikes.</p>
+        <ul class="ticks"><li>Review of triggers and headache diary</li><li>Preventive and rescue treatment plans</li><li>Nerve blocks and botulinum toxin when suitable</li><li>Checks for warning signs before treatment</li></ul></div>
+      <div class="card" style="--c:#b0126f"><h3>Stroke prevention and recovery</h3>
+        <p>Act early, lower the risk of a second stroke.</p>
+        <ul class="ticks"><li>Prompt assessment after a mini-stroke (TIA)</li><li>Heart rhythm and artery checks</li><li>Targets for blood pressure, sugar and cholesterol</li><li>Rehabilitation planning with therapists</li></ul></div>
+    </div>
+  </section>
+
+  <!-- Scope of care -->
+  <section>
+    <div class="panel">
+      <div class="sec-head"><h2>Scope of neurological care</h2>
+        <p class="sub">Four groups of conditions we assess and treat in clinic.</p></div>
+      <div class="split">
+        <div><h3 style="margin:0 0 8px">Brain and seizures</h3>
+          <ul class="ticks" style="--c:#c026d3"><li>Epilepsy, fainting and blackouts</li><li>Migraine, cluster and tension headache</li><li>Brain infections and inflammation</li></ul></div>
+        <div><h3 style="margin:0 0 8px">Stroke and blood vessels</h3>
+          <ul class="ticks" style="--c:#b0126f"><li>Stroke and TIA follow-up</li><li>Dizziness and vertigo</li><li>Risk assessment and prevention</li></ul></div>
+        <div><h3 style="margin:18px 0 8px">Movement and memory</h3>
+          <ul class="ticks" style="--c:#f472b6"><li>Parkinson's disease and tremor</li><li>Memory loss and dementia</li><li>Balance and walking problems</li></ul></div>
+        <div><h3 style="margin:18px 0 8px">Nerves and muscles</h3>
+          <ul class="ticks" style="--c:#ec2f9b"><li>Neuropathy, numbness and tingling</li><li>Back and neck nerve pain</li><li>Muscle weakness and myasthenia</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conditions -->
+  <section>
+    <div class="panel">
+      <div class="sec-head"><h2>Conditions we commonly evaluate</h2>
+        <p class="sub">A clear diagnosis comes first. Treatment follows only after we understand the cause.</p></div>
+      <div class="grid">
+        <div style="--c:#c026d3"><h3>Seizures and epilepsy</h3><p>Description of the episode, EEG and imaging when needed.</p></div>
+        <div style="--c:#ec2f9b"><h3>Chronic migraine</h3><p>Headaches on many days a month, with a prevention plan.</p></div>
+        <div style="--c:#b0126f"><h3>Stroke and TIA</h3><p>Sudden weakness or speech change, and what to do after.</p></div>
+        <div style="--c:#f472b6"><h3>Parkinson's disease</h3><p>Slowness, stiffness and tremor, managed over the long term.</p></div>
+        <div style="--c:#c026d3"><h3>Memory problems</h3><p>Forgetfulness that affects daily life, assessed step by step.</p></div>
+        <div style="--c:#ec2f9b"><h3>Peripheral neuropathy</h3><p>Burning, numb or tingling feet and hands, often linked to diabetes.</p></div>
+        <div style="--c:#b0126f"><h3>Vertigo and dizziness</h3><p>Separating inner ear causes from brain causes.</p></div>
+        <div style="--c:#f472b6"><h3>Sciatica and nerve pain</h3><p>Pain that travels down the arm or leg.</p></div>
+        <div style="--c:#c026d3"><h3>Bell's palsy</h3><p>Sudden facial weakness and early treatment.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us -->
+  <section id="why">
+    <div class="panel why">
+      <div>
+        <h2>Why choose us</h2>
+        <p class="sub" style="margin:0">Neurological conditions can feel frightening. We aim to make your care clear and calm.</p>
+      </div>
+      <ul>
+        <li style="--c:#ec2f9b"><h3>Time to listen</h3><p>Long consultations, so nothing important is missed.</p></li>
+        <li style="--c:#c026d3"><h3>Clear explanations</h3><p>We explain your diagnosis and options in plain language.</p></li>
+        <li style="--c:#b0126f"><h3>Tests only when needed</h3><p>We order scans and lab work only when they change your treatment.</p></li>
+        <li style="--c:#f472b6"><h3>Support for families</h3><p>Caregivers are welcome and guided through every step.</p></li>
+      </ul>
+    </div>
+  </section>
+
+
+  <!-- Consultation process and when to consult -->
+  <section>
+    <div class="panel split">
+      <div>
+        <h2>Your consultation, step by step</h2>
+        <ol class="steps">
+          <li><h3>Book your visit</h3><p>Use the form below, call, or message us on WhatsApp.</p></li>
+          <li><h3>Tell your story</h3><p>A private conversation about symptoms, medicines and family history.</p></li>
+          <li><h3>Neurological examination</h3><p>Strength, reflexes, balance, vision and memory checks.</p></li>
+          <li><h3>Tests only if needed</h3><p>EEG, MRI, nerve studies or blood tests when they will change your care.</p></li>
+          <li><h3>Your plan</h3><p>Findings explained clearly, with treatment options and follow-up dates.</p></li>
+        </ol>
+      </div>
+      <div>
+        <h2>When to see a neurologist</h2>
+        <ul class="ticks" style="gap:14px;font-size:15.5px">
+          <li><strong style="color:var(--text)">Headaches that are new, worsening or frequent.</strong> Especially if they wake you at night.</li>
+          <li><strong style="color:var(--text)">Blackouts, jerks or staring spells.</strong> Any unexplained loss of awareness.</li>
+          <li><strong style="color:var(--text)">Tremor, stiffness or slow movement.</strong> Or frequent falls and balance trouble.</li>
+          <li><strong style="color:var(--text)">Memory or thinking changes.</strong> Getting lost, repeating questions, missing bills.</li>
+          <li><strong style="color:var(--text)">Numbness, tingling or weakness.</strong> That lasts more than a few days.</li>
+        </ul>
+        <p class="alert"><strong>Emergency:</strong> sudden face drooping, arm weakness, slurred speech or the worst headache of your life needs a hospital emergency room right away. Do not wait for an appointment.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials">
+    <h2>What patients say</h2>
+    <p class="sub">Words from people we have cared for.</p>
+    <div class="quotes">
+      <blockquote style="--c:#ec2f9b">
+        <p>My migraines went from weekly to rare. The doctor took time to understand my triggers.</p>
+        <cite>Patient A, migraine</cite>
+      </blockquote>
+      <blockquote style="--c:#c026d3">
+        <p>We finally understood my father's diagnosis, and what to expect, in words we could follow.</p>
+        <cite>Family member B, Parkinson's care</cite>
+      </blockquote>
+      <blockquote style="--c:#b0126f">
+        <p>Calm, patient and thorough. I felt safe from the first visit through my recovery.</p>
+        <cite>Patient C, stroke recovery</cite>
+      </blockquote>
+    </div>
+    <p class="note">These are sample testimonials. Replace them with real ones, with patient permission, before publishing.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="panel">
+      <div class="sec-head"><h2>Frequently asked questions</h2></div>
+      <details><summary>What does a neurologist treat?</summary><p>A neurologist diagnoses and treats conditions of the brain, spinal cord, nerves and muscles, such as epilepsy, migraine, stroke, Parkinson's disease, dementia and neuropathy.</p></details>
+      <details><summary>Do I need a scan for every headache?</summary><p>No. Most headaches are diagnosed from your history and examination. Scans are advised when there are warning signs, such as sudden onset, weakness, or changes in vision or speech.</p></details>
+      <details><summary>Is an EEG painful?</summary><p>No. Small sensors are placed on the scalp to record brain activity. It is painless and usually takes 20 to 40 minutes.</p></details>
+      <details><summary>Can epilepsy be controlled?</summary><p>For many people, yes. The right medicine and good sleep and routine often keep seizures well controlled. We review your plan regularly.</p></details>
+      <details><summary>Is my information kept private?</summary><p>Yes. Your records and conversations are kept confidential, following medical ethics and the law.</p></details>
+    </div>
+  </section>
+
+  <!-- Locations and booking -->
+  <section id="appointment">
+    <div class="sec-head"><h2>Locations and appointments</h2>
+      <p class="sub">Sample details. Replace with your own clinics and timings.</p></div>
+    <div class="split">
+      <div style="display:grid;gap:20px;align-content:start">
+        <div class="panel loc"><h3>City Hospital, Vijayawada</h3>
+          <p>Main Road, Governorpet, Vijayawada 520002</p><p>Mon, Tue, Wed, Fri: 09:30 to 16:00</p>
+          <p><a href="tel:+919876543210">+91 98765 43210</a></p></div>
+        <div class="panel loc"><h3>Neuro Care Clinic</h3>
+          <p>MG Road, Benz Circle, Vijayawada 520010</p><p>Evenings: 18:00 to 20:00 &middot; Sunday closed</p>
+          <p><a href="mailto:clinic@example.com">clinic@example.com</a> &middot; <a href="https://wa.me/919876543210">WhatsApp</a></p></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin:0 0 14px;font-size:20px">Request an appointment</h3>
+        <form id="appt">
+          <label>Full name<input name="n" required autocomplete="name"></label>
+          <label>Phone number<input name="p" type="tel" required autocomplete="tel"></label>
+          <label>Clinic<select name="c"><option>City Hospital</option><option>Neuro Care Clinic</option></select></label>
+          <label>Preferred date<input name="d" type="date" required></label>
+          <label class="full">Main concern<select name="k"><option>Headache or migraine</option><option>Epilepsy or seizures</option><option>Stroke or TIA</option><option>Parkinson's or tremor</option><option>Memory problems</option><option>Numbness or nerve pain</option><option>Second opinion</option><option>Something else</option></select></label>
+          <label class="full">Brief notes (optional)<textarea name="m" rows="3"></textarea></label>
+          <button class="btn full" type="submit">Send request on WhatsApp</button>
+        </form>
+        <p class="note">Your request opens a private WhatsApp message to the clinic desk. They will call to confirm the time.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="foot">
+    <div>
+      <h4>Dr. Arjun Reddy, Neurologist</h4>
+      <p>Diagnosis and long-term care for conditions of the brain, spine and nerves.</p>
+    </div>
+    <div>
+      <h4>Quick links</h4>
+      <ul>
+        <li><a href="#who">Who we are</a></li>
+        <li><a href="#care">Our care</a></li>
+        <li><a href="#why">Why choose us</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#appointment">Book a visit</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li>Neuro Care Clinic, MG Road, Vijayawada</li>
+        <li>Mon to Sat, 10:00 to 17:00</li>
+        <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+        <li><a href="mailto:clinic@example.com">clinic@example.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="legal">&copy; 2026 Dr. Arjun Reddy. This site gives general information and is not a substitute for medical advice. In an emergency, call your local emergency number.</div>
+</footer>
+
+<script>
+document.getElementById('appt').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const t = `Hello, I would like to book an appointment.\nName: ${f.get('n')}\nPhone: ${f.get('p')}\nClinic: ${f.get('c')}\nDate: ${f.get('d')}\nConcern: ${f.get('k')}\nNotes: ${f.get('m') || '-'}`;
+  window.open('https://wa.me/919876543210?text=' + encodeURIComponent(t), '_blank', 'noopener');
+});
+</script>
+<script>
+(() => {
+  const cv = document.getElementById('bg');
+  const ctx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const REFRACTORY = 0.4, RATE = reduce ? 0.8 : 2.2;
+  let W = 0, H = 0, neurons = [], edges = [], pulses = [], lastMove = 0;
+
+  const stops = [[176, 18, 111], [236, 47, 155], [139, 61, 214]];
+  function color(t) {
+    const s = t * 2, i = Math.min(1, Math.floor(s)), f = s - i;
+    return stops[i].map((v, k) => Math.round(v + (stops[i + 1][k] - v) * f));
+  }
+  const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+
+  function build() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.max(30, Math.min(80, Math.round(W * H / 16000)));
+    const minD = Math.sqrt(W * H / n) * 0.6;
+    neurons = []; edges = []; pulses = [];
+    for (let tries = 0; neurons.length < n && tries < 6000; tries++) {
+      const x = 20 + Math.random() * (W - 40), y = 20 + Math.random() * (H - 40);
+      if (neurons.every(o => Math.hypot(o.x - x, o.y - y) > minD))
+        neurons.push({ x, y, v: 0, t: Infinity, flash: 0, col: color(Math.random()) });
+    }
+    neurons.forEach((a, i) => {
+      neurons.map((b, j) => ({ j, d: Math.hypot(a.x - b.x, a.y - b.y) }))
+        .filter(o => o.j !== i).sort((p, q) => p.d - q.d).slice(0, 3)
+        .forEach(o => {
+          const b = neurons[o.j], dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy);
+          const bend = (Math.random() < 0.5 ? -1 : 1) * len * 0.18;
+          edges.push({ a: i, b: o.j, len, cx: (a.x + b.x) / 2 - dy / len * bend, cy: (a.y + b.y) / 2 + dx / len * bend });
+        });
+    });
+  }
+
+  function fire(i) {
+    const n = neurons[i];
+    if (n.t < REFRACTORY) return;
+    n.t = 0; n.v = 0; n.flash = 1;
+    edges.forEach(e => { if (e.a === i) pulses.push({ e, p: 0 }); });
+  }
+
+  function step(dt) {
+    if (Math.random() < RATE * dt) fire(Math.floor(Math.random() * neurons.length));
+    neurons.forEach(n => {
+      n.t += dt; n.v = Math.max(0, n.v - n.v * dt * 0.9); n.flash = Math.max(0, n.flash - dt * 2.2);
+    });
+    const speed = reduce ? 150 : 260;
+    for (let k = pulses.length - 1; k >= 0; k--) {
+      const p = pulses[k];
+      p.p += speed / p.e.len * dt;
+      if (p.p >= 1) {
+        const t = neurons[p.e.b];
+        if (t.t >= REFRACTORY) { t.v += 0.5; if (t.v >= 1) fire(p.e.b); }
+        pulses.splice(k, 1);
+      }
+    }
+  }
+
+  function draw() {
+    const g = ctx.createRadialGradient(W * .5, H * .45, 0, W * .5, H * .45, Math.max(W, H) * .75);
+    g.addColorStop(0, '#fffafc'); g.addColorStop(1, '#ffd6ea');
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.lineWidth = 1;
+    edges.forEach(e => {
+      const a = neurons[e.a];
+      ctx.strokeStyle = rgba(a.col, 0.3);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y);
+      ctx.quadraticCurveTo(e.cx, e.cy, neurons[e.b].x, neurons[e.b].y); ctx.stroke();
+    });
+    pulses.forEach(p => {
+      const a = neurons[p.e.a], b = neurons[p.e.b], q = 1 - p.p;
+      const x = q * q * a.x + 2 * q * p.p * p.e.cx + p.p * p.p * b.x;
+      const y = q * q * a.y + 2 * q * p.p * p.e.cy + p.p * p.p * b.y;
+      ctx.fillStyle = rgba(a.col, 0.28); ctx.beginPath(); ctx.arc(x, y, 11, 0, 6.283); ctx.fill();
+      ctx.fillStyle = 'rgba(157,15,102,0.95)'; ctx.beginPath(); ctx.arc(x, y, 3, 0, 6.283); ctx.fill();
+    });
+    neurons.forEach(n => {
+      const r = 5 + n.flash * 7, glow = 14 + n.flash * 30;
+      const h = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, glow);
+      h.addColorStop(0, rgba(n.col, 0.35 + n.flash * 0.5)); h.addColorStop(1, rgba(n.col, 0));
+      ctx.fillStyle = h; ctx.beginPath(); ctx.arc(n.x, n.y, glow, 0, 6.283); ctx.fill();
+      ctx.fillStyle = n.flash > 0.05 ? 'rgba(255,20,147,1)' : rgba(n.col, 0.95);
+      ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 6.283); ctx.fill();
+    });
+  }
+
+  function poke(x, y, reach) {
+    let best = -1, bd = reach;
+    neurons.forEach((n, i) => { const d = Math.hypot(n.x - x, n.y - y); if (d < bd) { bd = d; best = i; } });
+    if (best >= 0) fire(best);
+  }
+  addEventListener('pointerdown', e => poke(e.clientX, e.clientY, 40));
+  addEventListener('pointermove', e => {
+    const now = performance.now();
+    if (now - lastMove > 90) { lastMove = now; poke(e.clientX, e.clientY, 26); }
+  });
+
+  let rw = innerWidth;
+  addEventListener('resize', () => {
+    if (innerWidth !== rw || Math.abs(innerHeight - H) > 160) { rw = innerWidth; build(); }
+  });
+
+  build();
+  let last = performance.now();
+  (function loop(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (!document.hidden) { step(dt); draw(); }
+    requestAnimationFrame(loop);
+  })(last);
+})();
+</script>
+</body>
+</html>
